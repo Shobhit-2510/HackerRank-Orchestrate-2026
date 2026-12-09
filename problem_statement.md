@@ -25,7 +25,7 @@ The kickoff pack contains the requests and all the files needed to run them. The
 | [`creative_versions.sqlite`](dataset/archive/creative_versions.sqlite) | Variant IDs, format, copy, offer, call to action and any media reference |
 | [`media_mapping.sqlite`](dataset/archive/media_mapping.sqlite) | Local file paths for images and videos in the [media folder](dataset/media/) |
 | [`booking_revisions.sqlite`](dataset/archive/booking_revisions.sqlite) | Dated assignments that identify which creative variant ran |
-| [`delivery_report.sqlite`](dataset/archive/delivery_report.sqlite) | Historical impressions, clicks and spend by booking and delivery slice |
+| [`delivery_report.sqlite`](dataset/archive/delivery_report.sqlite) | Historical impressions, clicks and spend by booking and delivery slice, with [segment metrics](dataset/sqlite_columns.md#video-segment-metrics) planned for selected video cases |
 | [`outcome_reports.sqlite`](dataset/archive/outcome_reports.sqlite) | Dated funnel and outcome reports, including pending and settled results |
 | [`simulator/`](dataset/simulator/) | Test choices, receipt schedules and scripts for checking simulator behavior |
 | [`evaluation/`](dataset/evaluation/) | Labeled development examples and blind evaluator inputs |
