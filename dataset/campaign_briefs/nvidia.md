@@ -1,6 +1,6 @@
 # NVIDIA · Get infrastructure teams to download the AI factory guide
 
-- **Campaign ID** `campaign-10`
+- **Campaign ID** `campaign_10`
 
 ## What the campaign is about
 

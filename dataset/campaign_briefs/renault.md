@@ -1,6 +1,6 @@
 # Renault · Get small fleets to a Kangoo test drive
 
-- **Campaign ID** `campaign-17`
+- **Campaign ID** `campaign_17`
 
 ## What the campaign is about
 

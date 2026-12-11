@@ -1,6 +1,6 @@
 # Bose · Sell the Bose Coastal Collection before it sells out
 
-- **Campaign ID** `campaign-26`
+- **Campaign ID** `campaign_26`
 
 ## What the campaign is about
 

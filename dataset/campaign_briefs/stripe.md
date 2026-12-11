@@ -1,6 +1,6 @@
 # Stripe · Get merchants to complete their first Payment Link checkout
 
-- **Campaign ID** `campaign-23`
+- **Campaign ID** `campaign_23`
 
 ## What the campaign is about
 

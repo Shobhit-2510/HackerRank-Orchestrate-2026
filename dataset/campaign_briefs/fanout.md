@@ -1,6 +1,6 @@
 # Fanout · Publish the first cross-post
 
-- **Campaign ID** `campaign-13`
+- **Campaign ID** `campaign_13`
 
 ## What the campaign is about
 

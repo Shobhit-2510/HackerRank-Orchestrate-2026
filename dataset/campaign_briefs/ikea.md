@@ -1,6 +1,6 @@
 # IKEA · Get the free wall-anchoring kit
 
-- **Campaign ID** `campaign-1`
+- **Campaign ID** `campaign_1`
 
 ## What the campaign is about
 

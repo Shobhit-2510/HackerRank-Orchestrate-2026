@@ -1,6 +1,6 @@
 # CHAGEE · Sell the new tiramisu teas
 
-- **Campaign ID** `campaign-22`
+- **Campaign ID** `campaign_22`
 
 ## What the campaign is about
 

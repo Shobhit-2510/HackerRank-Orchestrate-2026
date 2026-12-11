@@ -1,6 +1,6 @@
 # Amazon · Win the first Amazon Grocery basket
 
-- **Campaign ID** `campaign-18`
+- **Campaign ID** `campaign_18`
 
 ## What the campaign is about
 

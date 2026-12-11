@@ -1,6 +1,6 @@
 # Cadbury · Secret Santa Postal Service
 
-- **Campaign ID** `campaign-4`
+- **Campaign ID** `campaign_4`
 
 ## What the campaign is about
 

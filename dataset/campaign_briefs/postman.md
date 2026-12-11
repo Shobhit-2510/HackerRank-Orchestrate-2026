@@ -1,6 +1,6 @@
 # Postman · Get more platform engineering guide downloads
 
-- **Campaign ID** `campaign-5`
+- **Campaign ID** `campaign_5`
 
 ## What the campaign is about
 

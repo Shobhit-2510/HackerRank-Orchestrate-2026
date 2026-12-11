@@ -1,6 +1,6 @@
 # Samsung · Make the Galaxy switch feel easier
 
-- **Campaign ID** `campaign-9`
+- **Campaign ID** `campaign_9`
 
 ## What the campaign is about
 

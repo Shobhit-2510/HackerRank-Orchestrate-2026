@@ -1,6 +1,6 @@
 # GitHub · Get more teams to complete a first GitHub Copilot app workflow
 
-- **Campaign ID** `campaign-30`
+- **Campaign ID** `campaign_30`
 
 ## What the campaign is about
 

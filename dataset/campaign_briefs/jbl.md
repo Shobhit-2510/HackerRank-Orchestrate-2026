@@ -1,6 +1,6 @@
 # JBL · Sell Soundgear Clips for everyday plans
 
-- **Campaign ID** `campaign-25`
+- **Campaign ID** `campaign_25`
 
 ## What the campaign is about
 

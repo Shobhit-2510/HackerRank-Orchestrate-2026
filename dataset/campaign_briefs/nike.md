@@ -1,6 +1,6 @@
 # Nike · Sell the Air Monarch IV on and off the field
 
-- **Campaign ID** `campaign-20`
+- **Campaign ID** `campaign_20`
 
 ## What the campaign is about
 

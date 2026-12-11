@@ -1,6 +1,6 @@
 # DraftKings · Get football fans through their first app session
 
-- **Campaign ID** `campaign-14`
+- **Campaign ID** `campaign_14`
 
 ## What the campaign is about
 

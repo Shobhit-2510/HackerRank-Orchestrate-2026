@@ -1,6 +1,6 @@
 # Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble
 
-- **Campaign ID** `campaign-11`
+- **Campaign ID** `campaign_11`
 
 ## What the campaign is about
 

@@ -1,6 +1,6 @@
 # AT&T · Switch the whole household
 
-- **Campaign ID** `campaign-6`
+- **Campaign ID** `campaign_6`
 
 ## What the campaign is about
 

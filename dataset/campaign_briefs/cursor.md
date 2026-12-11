@@ -1,6 +1,6 @@
 # Cursor · Get developers to review their first Cursor agent change
 
-- **Campaign ID** `campaign-29`
+- **Campaign ID** `campaign_29`
 
 ## What the campaign is about
 

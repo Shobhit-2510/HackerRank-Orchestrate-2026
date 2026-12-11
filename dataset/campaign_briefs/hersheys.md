@@ -1,6 +1,6 @@
 # Hershey’s · Sell the new HERSHEY’S Creme Bars
 
-- **Campaign ID** `campaign-27`
+- **Campaign ID** `campaign_27`
 
 ## What the campaign is about
 

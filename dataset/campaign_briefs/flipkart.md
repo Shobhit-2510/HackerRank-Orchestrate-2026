@@ -1,6 +1,6 @@
 # Flipkart · Turn a Flipkart app visit into a first order
 
-- **Campaign ID** `campaign-19`
+- **Campaign ID** `campaign_19`
 
 ## What the campaign is about
 

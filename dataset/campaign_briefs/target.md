@@ -1,6 +1,6 @@
 # Target · Sell more Apple gifts
 
-- **Campaign ID** `campaign-2`
+- **Campaign ID** `campaign_2`
 
 ## What the campaign is about
 

@@ -1,6 +1,6 @@
 # LinkedIn · Get B2B marketers to launch their first LinkedIn ad
 
-- **Campaign ID** `campaign-28`
+- **Campaign ID** `campaign_28`
 
 ## What the campaign is about
 

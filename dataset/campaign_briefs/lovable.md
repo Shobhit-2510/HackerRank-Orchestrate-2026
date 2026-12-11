@@ -1,6 +1,6 @@
 # Lovable · Get first-time builders to publish a working project
 
-- **Campaign ID** `campaign-24`
+- **Campaign ID** `campaign_24`
 
 ## What the campaign is about
 

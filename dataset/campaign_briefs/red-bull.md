@@ -1,6 +1,6 @@
 # Red Bull · Get Red Bull into the festive shop
 
-- **Campaign ID** `campaign-15`
+- **Campaign ID** `campaign_15`
 
 ## What the campaign is about
 

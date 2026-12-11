@@ -1,6 +1,6 @@
 # PUMA · Turn early-access interest into a first PUMA app order
 
-- **Campaign ID** `campaign-21`
+- **Campaign ID** `campaign_21`
 
 ## What the campaign is about
 

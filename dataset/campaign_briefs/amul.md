@@ -1,6 +1,6 @@
 # Amul · Bring people to a new Amul parlour
 
-- **Campaign ID** `campaign-16`
+- **Campaign ID** `campaign_16`
 
 ## What the campaign is about
 

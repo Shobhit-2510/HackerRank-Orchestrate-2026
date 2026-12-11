@@ -1,6 +1,6 @@
 # Ramp · Get finance teams to attend a Ramp AI-spend demo
 
-- **Campaign ID** `campaign-12`
+- **Campaign ID** `campaign_12`
 
 ## What the campaign is about
 
