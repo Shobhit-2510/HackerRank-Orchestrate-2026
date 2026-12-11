@@ -1,6 +1,6 @@
 # DailyObjects · Sell the Stack Leatherette case
 
-- **Campaign ID** `campaign_7`
+- **Campaign ID** `campaign_07`
 
 ## What the campaign is about
 

@@ -1,6 +1,6 @@
 # Apple · Get more shoppers to price a phone trade-in
 
-- **Campaign ID** `campaign_8`
+- **Campaign ID** `campaign_08`
 
 ## What the campaign is about
 

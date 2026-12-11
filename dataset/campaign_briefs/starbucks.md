@@ -1,6 +1,6 @@
 # Starbucks · From ad click to first app order
 
-- **Campaign ID** `campaign_3`
+- **Campaign ID** `campaign_03`
 
 ## What the campaign is about
 
