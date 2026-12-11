@@ -1,1 +1,1 @@
-case_id,allocation_plan_json,unallocated_budget_usd,metrics_json,creative_changes_json,comparison_json,evidence_refs_json,rationale
+case_id,allocations_json,unallocated_budget_usd,decision_metrics_json,creative_recommendations_json,comparisons_json,evidence_refs_json,rationale
