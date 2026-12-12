@@ -51,8 +51,8 @@ When a request asks for a new creative, give the client a brief they could use t
 
 | File | Contents |
 | --- | --- |
-| [`marketing_requests.csv`](dataset/marketing_requests.csv) | The marketing requests requests for the scored run |
-| [`sample_marketing_requests.csv`](dataset/sample_marketing_requests.csv) | SAmple marketing requests |
+| [`marketing_requests.csv`](dataset/marketing_requests.csv) | 500 scored marketing requests |
+| [`sample_marketing_requests.csv`](dataset/sample_marketing_requests.csv) | 37 sample marketing requests |
 | [`sample_output.csv`](dataset/sample_output.csv) | One worked plan per sample question, using the `output.csv` columns |
 | [`output.csv`](dataset/output.csv) | Submission header |
 | [Campaign briefs](dataset/campaign_briefs/) | Campaign goal, target audience, qualifying outcome, budget and deadline |

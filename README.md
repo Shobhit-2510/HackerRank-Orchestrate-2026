@@ -45,7 +45,7 @@ The supplied performance figures are synthetic. Each request is a separate clien
 
 | File or folder | Contents |
 | --- | --- |
-| [`marketing_requests.csv`](./dataset/marketing_requests.csv) | 606 scored requests with decision dates, budgets, and metric rules |
+| [`marketing_requests.csv`](./dataset/marketing_requests.csv) | 500 scored requests with decision dates, budgets, and metric rules |
 | [`sample_marketing_requests.csv`](./dataset/sample_marketing_requests.csv) | 37 sample requests |
 | [`sample_output.csv`](./dataset/sample_output.csv) | 37 worked plans matched to the sample requests by `case_id` |
 | [`campaign_briefs/`](./dataset/campaign_briefs/) | Goals, target audiences, success criteria, budgets, and deadlines for 30 campaigns |
@@ -72,7 +72,7 @@ Write `output.csv` with these columns in this exact order.
 case_id,allocations_json,unallocated_budget_usd,decision_metrics_json,creative_recommendations_json,comparisons_json,evidence_refs_json,rationale
 ```
 
-Include exactly 606 data rows, one per scored `case_id`. Each plan gives the recommended ad variants, scopes, and amounts, plus the unallocated budget, supporting metrics and citations, and a brief rationale. Include a creative recommendation or A/B comparison where the request calls for one.
+Include exactly 500 data rows, one per scored `case_id`. Each plan gives the recommended ad variants, scopes, and amounts, plus the unallocated budget, supporting metrics and citations, and a brief rationale. Include a creative recommendation or A/B comparison where the request calls for one.
 
 Each `_json` column holds a JSON array of objects. Use `[]` for an empty array, `null` for a pending or undefined value, and `0` for a measured zero. Use the [JSON field guide](./dataset/output_json.md) as references.
 
@@ -109,7 +109,7 @@ chat_transcript.zip
 | Item | Description |
 | --- | --- |
 | `code.zip` | Runnable agent, evaluator, and tools, plus prompts, dependencies, configuration templates, a solution README, scored agent traces, and both evaluation reports |
-| `output.csv` | Generated campaign plans for the 606 scored requests |
+| `output.csv` | Generated campaign plans for the 500 scored requests |
 | `chat_transcript.zip` | Development log and exported coding-agent session traces |
 
 Include setup instructions and commands to reproduce `output.csv` and the evaluator results in your solution README. Explain how your agent uses comparisons, how your evaluator reviews decisions, and any nondeterminism that affects reproducibility.

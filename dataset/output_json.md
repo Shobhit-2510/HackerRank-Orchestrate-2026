@@ -4,7 +4,7 @@ Each `_json` cell contains an array of objects. Use `[]` for an empty list and `
 
 ## allocations_json
 
-For each placement you’d fund, give the ad variant ID, the `scope_id` inside `scope`, and the amount in USD. The scope ID identifies the market, audience, and delivery settings.
+For each placement you’d fund, give the ad variant ID, the scope, and the amount in USD.
 
 ```json
 [
@@ -64,22 +64,38 @@ Name the ad and the part you’d change or keep in `element`. Use `proposed_chan
 - `varied` lists what differs between them.
 - `held_fixed` lists what stays the same, such as the audience, offer, or spend per arm.
 
-Use lists of strings for all three. For a completed test, set `status` to `analyzed`, use the recorded comparison and arm IDs, and give the result in `finding`. For a new test, use `proposed`, a `null` comparison ID, and short arm names. Put the result that would make you switch in `decision_rule`.
+Use lists of strings for all three.
+
+For a completed test, set `status` to `analyzed` and use the recorded comparison and arm IDs. In `finding`, explain what the test showed. Report the primary and secondary results for each arm, which arms met the secondary limit, and which results are pending. Include spend and qualifying outcomes for cost per outcome, or the counts behind a rate, when needed to check the result.
+
+If an arm spans several deliveries, identify the deliveries and report the combined result when the evidence supports pooling them.
+
+For a proposed test, set `status` to `proposed`, use a `null` comparison ID and short arm names, and put the result that would make you switch in `decision_rule`.
+
+The Starbucks worked sample reports a completed Boston test and proposes a Seattle test.
 
 ```json
 [
   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_01",
+    "arms": ["arm_01", "arm_02"],
+    "varied": ["video attached versus text only"],
+    "held_fixed": ["copy", "CTA", "offer", "audience", "placement", "spend"],
+    "finding": "Video was cheaper at $6 per fulfilled order, but 12% uninstalls missed the 10% limit. Text passed at 4% and cost $9 per order."
+  },
+  {
     "status": "proposed",
     "comparison_id": null,
-    "arms": ["Current opening", "Phone shot first"],
+    "arms": ["current opening", "order ahead shown first"],
     "varied": ["opening scene"],
-    "held_fixed": ["Seattle audience", "placement", "copy", "CTA", "offer", "arm spend"],
-    "decision_rule": "Switch if settled cost per fulfilled first order falls and the uninstall rate stays at or below 10%."
+    "held_fixed": ["Seattle audience", "copy", "CTA", "offer", "placement"],
+    "decision_rule": "Switch if the edit lowers cost per fulfilled first order and seven-day uninstalls stay at or below 10% after both arms settle."
   }
 ]
 ```
 
-If the request gives prices, include `estimated_cost_usd` for both arms and any fees, `available_for_test_usd` for the budget left after rollout, and `fits_budget` for whether the test fits. If there’s a deadline, use `fits_deadline` to say whether the result can settle in time. Include sample sizes and timing when they affect feasibility.
+If the request gives prices, include `estimated_cost_usd` for both arms and any fees, `available_for_test_usd` for the budget left after rollout, and `fits_budget` for whether the test fits. Include `fits_deadline` only when the request gives a deadline for the test result. It tells whether the result can settle in time. Include sample sizes and timing when they affect feasibility.
 
 ## evidence_refs_json
 
