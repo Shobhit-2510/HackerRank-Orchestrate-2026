@@ -14,7 +14,7 @@ For each placement you’d fund, give the ad variant ID, the scope, and the amou
 
 ## decision_metrics_json
 
-For each ad and placement, report the metric to optimize (`primary`) and the metric with a limit (`secondary`). Give both a `name`, `value`, `unit`, and `status`.
+For each ad and placement that affects your decision, report the metric to optimize (`primary`) and the metric with a limit (`secondary`). Give both a `name`, `value`, `unit`, and `status`.
 
 - `confirmed` means the result has settled by the cutoff.
 - `pending` means the result is still expected.
@@ -29,7 +29,7 @@ For the secondary metric, give the `operator` and `limit`. Set `meets_limit` to 
   {
     "ad_variant_id": "ad_12",
     "scope": {"scope_id": "scope_110"},
-    "primary": {"name": "cost_per_fulfilled_order", "value": 9, "unit": "USD", "status": "confirmed"},
+    "primary": {"name": "cost_per_outcome", "value": 9, "unit": "USD", "status": "confirmed"},
     "secondary": {
       "name": "seven_day_uninstall_rate",
       "value": 4,
