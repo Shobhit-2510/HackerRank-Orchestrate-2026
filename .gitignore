@@ -1,3 +1,10 @@
 log.txt
 .env
+__pycache__/
+*.pyc
+.pytest_cache/
 code/evaluation/checkpoint_results.jsonl
+code/evaluation/scored_traces.jsonl
+output.csv
+code.zip
+chat_transcript.zip
