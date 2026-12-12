@@ -9,11 +9,11 @@ You're helping the agency make that call across **30 client campaigns**. A campa
 ## What You Need to Build
 
 - **Agent.** Build tools to retrieve the client's brief, query performance, and inspect creative details that could change the decision. Where a comparison is relevant, use the available results or propose what to test next. Turn the evidence into a campaign plan.
-- **Evaluator.** Write and run evals for the whole agent. Check what evidence it retrieved, whether its comparisons support its claims, and whether the final decision stayed within the client's limits. Record each `PASS` or `FLAG` with the reason and relevant steps in [`evaluation.md`](#evaluationmd-inside-codezip) inside `code.zip`.
+- **Evaluator.** Write and run evals for the whole agent. Check what evidence it retrieved, whether its comparisons support its claims, and whether the final decision stayed within the client's limits.
 
 ### What you can compare
 
-Use the booking records to identify the exact version that ran. Follow the available numbers from the first interaction to the client’s qualifying outcome. Inspect the text, image, or video when a creative detail could affect what you fund or test.
+Join the delivery report to the ad catalog using `ad_id`. The catalog’s `ad_source` identifies campaign and peer ads. Use each delivery ID to match the ad with its own performance reports. Follow the available numbers from the first interaction to the client’s qualifying outcome. Inspect the text, image, or video when a creative detail could affect what you fund or test.
 
 | | What it means | Examples |
 | --- | --- | --- |
@@ -27,9 +27,11 @@ Use delivery dimensions to decide **where to invest**. Use creative tags to deci
 
 You might compare two openings in the same audience or compare the same ad across two eligible regions. Use an A/B comparison that holds the audience, placement, and offer fixed when you want to isolate a change in the creative. When variants differ in several ways, use the result to compare the full ads. Give a specific element credit only when the comparison isolates it.
 
-Some requests ask you to analyze a completed comparison. Use the records for both arms to explain what changed, how the two metrics moved, and whether the result changes your recommendation. Other requests ask you to design the next test. State the versions or audiences you’d compare, what you’d hold fixed, and what result would change your decision. Use historical evidence directly when it answers the request.
+For a language comparison, check both the language of the ad copy and the audience's language setting.
 
-If a case offers a budgeted comparison to replay, choose it based on what you expect to learn. Check its cost and reporting deadline, retrieve the supplied outcome with your own tools, and deduct the test cost from the case budget. A proposed test has no observed outcome.
+When the dataset includes a completed comparison, use both arms to explain what changed, how the two metrics moved, and whether the result changes your recommendation. When more evidence would change the decision, recommend a future A/B test. State what you’d compare, what you’d hold fixed, and which result on the primary and secondary metrics would change the plan. Base today’s allocation on the evidence available by `as_of`. The proposed test is a plan for the client to consider later.
+
+When the request gives test prices, add the cost of both arms and any one-time fees. Compare that estimate to the budget left after the rollout you recommend. If the request gives a date for using the result, include the time needed for both delivery and reporting. The estimate belongs in the proposed comparison. `unallocated_budget_usd` is calculated from the rollout allocations alone.
 
 ### How to use creatives and peer ads
 
@@ -37,30 +39,30 @@ If a video shows the product demo late, inspect the relevant segment and conside
 
 Ads from similar companies can give you ideas. For example, a peer's delivery demo might suggest an opening to test for an online retailer. Use supplied peer performance as a benchmark only when the goal, audience, and measurement window are comparable.
 
-## Files Provided
+When a request asks for a new creative, give the client a brief they could use to make it. Describe the image or video scene, the headline or copy, and the call to action as applicable. Cite the creative details and campaign results that led to your idea.
 
-The release pack will give you all case inputs at kickoff, with **50 worked sample cases** and **600 scored requests**. The expected answers for scored requests stay private. The performance figures are synthetic.
+## Files Provided
 
 | File | Contents |
 | --- | --- |
-| [`marketing_request.csv`](dataset/marketing_request.csv) | The decision requests for the scored run |
-| [`sample_marketing_requests.csv`](dataset/sample_marketing_requests.csv) | Worked cases showing how the evidence leads to the output |
-| [`benchmark_requests.csv`](dataset/benchmark_requests.csv) | Development pilot linked to the current ad catalog |
+| [`marketing_requests.csv`](dataset/marketing_requests.csv) | The marketing requests requests for the scored run |
+| [`sample_marketing_requests.csv`](dataset/sample_marketing_requests.csv) | SAmple marketing requests |
+| [`sample_output.csv`](dataset/sample_output.csv) | One worked plan per sample question, using the `output.csv` columns |
 | [`output.csv`](dataset/output.csv) | Submission header |
-| [Campaign briefs](dataset/archive/campaign_briefs/) | Campaign goal, target audience, qualifying outcome, budget and deadline |
-| [`campaign_controls.sqlite`](dataset/archive/campaign_controls.sqlite) | Remaining case budget, deadline, secondary metric limits and any fulfillment or ad spend limits |
-| [`creative_versions.sqlite`](dataset/archive/creative_versions.sqlite) | Variant IDs, format, copy, offer, call to action and any media reference |
-| [`ads.sqlite`](dataset/archive/ads.sqlite) and [`media/`](dataset/media/) | [Ad copy, variant IDs, and links to local images and videos](dataset/sqlite_columns.md#ads-and-ad_assets), including peer ads |
-| [`booking_revisions.sqlite`](dataset/archive/booking_revisions.sqlite) | Dated assignments that identify which creative variant ran |
-| [`delivery_report.sqlite`](dataset/archive/delivery_report.sqlite) | Historical impressions, clicks, and spend by booking and delivery segment |
-| [`outcome_reports.sqlite`](dataset/archive/outcome_reports.sqlite) | Dated funnel, outcome, and secondary-metric reports, including pending and settled results |
-| Comparison evidence | Arm assignments, scope, what changed, costs where applicable, and dated results for the comparisons supplied in those cases |
-| Creative segment evidence | Timestamps and available segment metrics for selected videos, alongside the image or copy details that matter in creative cases |
-| `dataset/evaluation/` | Labeled development examples and standalone agent traces to review |
+| [Campaign briefs](dataset/campaign_briefs/) | Campaign goal, target audience, qualifying outcome, budget and deadline |
+| [`case_scopes.sqlite`](dataset/case_scopes.sqlite) | Client and peer markets, audiences, and placements. Client scopes carry eligibility and spend limits. |
+| [`ad_limits.sqlite`](dataset/ad_limits.sqlite) | Ad-specific spend or fulfillment limits |
+| [`ads.sqlite`](dataset/ads.sqlite) and [`media/`](dataset/media/) | Client and competitor creatives, with the relevant client campaign ID and media paths |
+| [`delivery_report.sqlite`](dataset/delivery_report.sqlite) | Client and peer ad IDs, impressions, engagement, and spend by delivery segment |
+| [`outcome_reports.sqlite`](dataset/outcome_reports.sqlite) | Client and peer funnel and outcome snapshots, publication dates, and measurement definitions |
+| [`secondary_reports.sqlite`](dataset/secondary_reports.sqlite) | Client and peer secondary metrics with underlying counts and review windows |
+| [`ab_tests.sqlite`](dataset/ab_tests.sqlite) | Completed comparison designs and the delivery records assigned to each arm |
+| [`video_segment_metrics.sqlite`](dataset/video_segment_metrics.sqlite) | Timestamp ranges and engagement counts for selected video deliveries |
+
 
 ## Input
 
-Each row in `marketing_request.csv` asks for one decision. Use `case_id` to find the evidence and `campaign_id` to find the brief. The `success_event` tells you what counts and the `objective` tells you how to measure it. Keep the recommendation within the request’s eligible markets, audiences, and channels. Use `as_of` to select historical reports. For a budgeted replay, use its result once returned and within the case deadline.
+Write one plan per row in `marketing_requests.csv`. Use `case_id` to find the case scopes, `scope_id` to find their deliveries, and `campaign_id` to find the shared brief.
 
 ## Required Output
 
@@ -68,11 +70,35 @@ Each row in `marketing_request.csv` asks for one decision. Use `case_id` to find
 
 | Column | Meaning |
 | --- | --- |
-| `case_id` | The request ID from `marketing_request.csv`. |
-| `allocation_plan_json` | The ad variants to fund, the market or audience for each, and the amount in USD. Use an empty list if the evidence supports no allocation. |
-| `unallocated_budget_usd` | The budget left after the recommended allocations and any test charges for the case. |
-| `metrics_json` | The primary and secondary values the plan relies on, with their ad, scope, and measurement status. Include the secondary limit and whether the evidence meets it. |
-| `creative_changes_json` | Proposed edits to an image, video, or copy. Name the variant, the element or timestamp, what to change, and why. |
-| `comparison_json` | What a completed comparison showed, or how to run a proposed test. Give the options, what changes, what stays fixed, and how the result affects the plan. |
+| `case_id` | The ID of the scored request in `marketing_requests.csv`. |
+| `allocations_json` | The ad ID, scope ID, and USD amount for each funded placement. |
+| `unallocated_budget_usd` | The budget left after the recommended allocations. |
+| `decision_metrics_json` | The primary and secondary metrics that support the plan, including their status and the secondary limit check. |
+| `creative_recommendations_json` | What to keep, edit, or make, with the creative element and the evidence behind the recommendation. |
+| `comparisons_json` | Completed test findings or proposed A/B designs. State the arms, what changes, and what stays fixed. |
 | `evidence_refs_json` | Source IDs for the reports, comparisons, or creatives used, with a note on what each source supports. |
 | `rationale` | A brief explanation of how the plan fits the client's goal, budget, and secondary metric limit. |
+
+Write each `_json` cell as an array of objects. Use `[]` when there are no entries. Add forecasts, uncertainty bounds, or test feasibility fields when the request calls for them. The [JSON field guide](dataset/output_json.md) gives one example per column.
+
+### `evaluation.md` inside `code.zip`
+
+Write & run the evaluator on your agent for the provided marketing requests. Use the sample requests and worked plans to develop your checks. Review each case from evidence retrieval to the recommendation:
+
+- **Evidence.** Did the agent retrieve the relevant brief and records from the correct scope and use the evidence available at the cutoff?
+- **Reasoning.** Are the metrics calculated from the right records? Do the creative claims follow from the evidence? Where the agent proposes a test, does the design answer the client's question and address cost and timing when specified?
+- **Decision.** Does the final plan follow the client's objective and respect eligibility, budget, and the secondary metric limit?
+
+In `evaluation/evaluation.md`, give one verdict per scored `case_id`.
+
+### Token Usage and Cost Analysis
+
+Include a single token usage report at `evaluation/usage_report.md` inside `code.zip`. Use the final full-dataset run that produced your submitted `output.csv`.
+
+- List the model providers and model names used, the number of model calls, and the input and output token counts.
+- Report total tokens and average tokens per request, plus estimated total cost and estimated cost per request. Use the number of requests in the run for the per-request averages.
+- If you use multiple models, include per-model breakdowns and overall totals in the same file.
+
+Keep API keys, credentials, and sensitive configuration values out of all submission files.
+
+You’re encouraged to improve evidence retrieval, multimodal interpretation, reconstruction of budgets and spend limits, plan generation, deterministic verification, batching, caching, and token efficiency.
