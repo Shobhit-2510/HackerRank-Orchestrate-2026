@@ -14,7 +14,7 @@ from .models import ABTestAnalysis, AdPerformanceStats, CaseStatisticalReport
 class StatisticalEngine:
     """Evaluates ad performance and A/B tests for a MarketingRequest."""
 
-    def __init__(self, dataset_dir: str | Path, min_sample_size: int = 20) -> None:
+    def __init__(self, dataset_dir: str | Path, min_sample_size: int = 10) -> None:
         self.data_engine = DataEngine(dataset_dir)
         self.min_sample_size = min_sample_size
 

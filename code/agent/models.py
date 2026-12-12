@@ -32,6 +32,7 @@ class LLMUsage(BaseModel):
     total_tokens: int = 0
     calls: int = 0
     retries: int = 0
+    latency_ms: float = 0.0
 
 
 class CreativeRecommendation(BaseModel):
@@ -92,6 +93,7 @@ class CaseTraceLog(BaseModel):
     status: str  # "completed", "completed_with_fallback", "failed"
     provider: str
     model: str
+    llm_used: bool = False
     tool_calls: list[ToolCallLog] = Field(default_factory=list)
     usage: LLMUsage
     grounding_warnings: list[str] = Field(default_factory=list)

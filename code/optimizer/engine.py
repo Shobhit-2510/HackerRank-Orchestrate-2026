@@ -20,7 +20,7 @@ from .solver import solve_budget_lp
 class BudgetOptimizer:
     """Builds constrained optimization problems from DataEngine + StatisticalEngine."""
 
-    def __init__(self, dataset_dir: str | Path, min_sample_size: int = 20) -> None:
+    def __init__(self, dataset_dir: str | Path, min_sample_size: int = 10) -> None:
         self.data_engine = DataEngine(dataset_dir)
         self.stats_engine = StatisticalEngine(dataset_dir, min_sample_size=min_sample_size)
 
