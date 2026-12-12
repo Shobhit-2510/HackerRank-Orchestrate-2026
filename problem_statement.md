@@ -33,9 +33,15 @@ When the dataset includes a completed comparison, use both arms to explain what 
 
 When the request gives test prices, add the cost of both arms and any one-time fees. Compare that estimate to the budget left after the rollout you recommend. If the request gives a date for using the result, include the time needed for both delivery and reporting. The estimate belongs in the proposed comparison. `unallocated_budget_usd` is calculated from the rollout allocations alone.
 
+### Match the creative to the placement
+
+Some requests ask which ad can go live and what to test next. Use the campaign records and the creative viewers actually saw to justify where you’d spend the budget. If a detail in the creative changes your decision, cite the exact timestamp, image detail, or line of copy.
+
+When a completed comparison is relevant, explain what it supports. If you recommend a follow-up test, say what you’d change, what you’d keep fixed, and what result would change your decision.
+
 ### How to use creatives and peer ads
 
-If a video shows the product demo late, inspect the relevant segment and consider testing a cut that opens with it. Cite the timestamp, the image detail, or the exact line of copy that informed the idea. Segment engagement can help you choose what to test. Use qualifying outcomes from the comparison to decide whether to fund the change.
+If a video shows the product demo late, inspect the relevant segment and consider testing a cut that opens with it. Cite the timestamp in the linked video, the image detail, or the exact line of copy that informed the idea. When the request depends on which portion played, include the window’s bounds. Video segment timestamps are measured from the start of the linked original video. Segment engagement can help you choose what to test. Use qualifying outcomes from the comparison to decide whether to fund the change.
 
 Ads from similar companies can give you ideas. For example, a peer's delivery demo might suggest an opening to test for an online retailer. Use supplied peer performance as a benchmark only when the goal, audience, and measurement window are comparable.
 
