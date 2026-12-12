@@ -10,7 +10,7 @@ Use this guide for the December submission filenames and archive contents. Prepa
 
 ## Code ZIP
 
-Include the runnable agent, evaluator, and tool code, plus prompts, runtime configuration templates, dependency manifests or lockfiles, and a solution README. Include `evaluation.md` with each evaluator verdict, reason, and relevant steps. Preserve the paths your documented run command needs. In the README, give setup instructions and one command to reproduce `output.csv`. Explain how the solution uses comparison results, how the evaluator reviews decisions, and any model costs or nondeterminism that affect reproducibility.
+Include the runnable agent, evaluator, and tool code, plus prompts, runtime configuration templates, dependency manifests or lockfiles, and a solution README. Include the scored agent traces and both reports. Use `evaluation/evaluation.md` for one verdict per scored case with its reason and relevant steps, and `evaluation/usage_report.md` for model calls, tokens, and costs for the run that generated the submitted CSV. Preserve the paths your documented run command needs. In the README, give setup instructions and one command to reproduce `output.csv`. Explain how the solution uses comparison results, how the evaluator reviews decisions, and any model costs or nondeterminism that affect reproducibility.
 
 Stage the files in a clean directory. Exclude installed dependencies such as `node_modules/` and virtual environments, caches, build artifacts, editor files, `.git/`, the supplied dataset, generated submissions, and unrelated files. Include dependency declarations so the evaluator can install what the solution needs. Keep API keys, `.env` files with credentials, and private keys out of the archive.
 
@@ -38,7 +38,7 @@ Read the generated file to check the following:
 
 - The header matches the one in the [output contract](problem_statement.md#required-output) exactly. The kickoff pack's blank template is for reference.
 - There is one data record per scored request, excluding the header. Count parsed CSV records and match every `case_id` against the scored request file.
-- Each record contains the required fields in the [output contract](problem_statement.md#required-output). The agent's evaluator results belong in `evaluation.md`.
+- Each record contains the required fields in the [output contract](problem_statement.md#required-output). Each `_json` cell is an array of objects. See the [JSON field guide](dataset/output_json.md).
 - The file uses UTF-8, LF line endings, and compact, single-line JSON in populated JSON cells. Pending counts use JSON `null`. Confirmed zero counts use numeric `0`.
 
 ## Chat transcript ZIP
@@ -66,7 +66,7 @@ python3 -m zipfile -c chat_transcript.zip log.txt agent-trace.zip
 python3 -m zipfile -l chat_transcript.zip
 ```
 
-On Windows, use `py` in place of `python3` if you use the Python launcher. Verify that the listing shows `log.txt` and `agent-trace.zip` at the root and that both open. This inner ZIP belongs in the transcript upload. The campaign trace rows belong in `output.csv`.
+On Windows, use `py` in place of `python3` if you use the Python launcher. Verify that the listing shows `log.txt` and `agent-trace.zip` at the root and that both open. This inner ZIP belongs in the transcript upload. Put the scored agent traces in `code.zip` and the generated allocation records in `output.csv`.
 
 ## Upload and review
 

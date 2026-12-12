@@ -11,7 +11,7 @@
 - Use `as_of` as the cutoff for historical evidence. Cite the records behind each claim and check the eligible markets, audiences, and channels.
 - Check the client's primary metric, secondary limit, and remaining budget. Use completed comparisons available by the cutoff and check the cost and timing of any proposed test against the request.
 - Generate one allocation record for each scored request. Check the header, case ID coverage, and JSON fields against the published output contract.
-- Record evaluator verdicts, reasons, and relevant steps in `evaluation.md` inside `code.zip`.
+- In `code.zip`, include one evaluator verdict per scored case in `evaluation/evaluation.md`, the scored agent traces, and the full-run token and cost report in `evaluation/usage_report.md`.
 
 ## Development transcript
 

@@ -60,7 +60,7 @@ The supplied performance figures are synthetic. Each request is a separate clien
 | [`video_segment_metrics.sqlite`](./dataset/video_segment_metrics.sqlite) | Playback and CTA engagement by timestamp range for selected videos |
 | [`output.csv`](./dataset/output.csv) | Blank submission template |
 
-Use the [request column guide](./dataset/marketing_request.md) and [SQLite guide](./dataset/sqlite_columns.md) to look up input fields, join keys, and reporting rules.
+See the [problem statement](problem_statement.md#input) for how to use the request fields and reporting cutoff.
 
 ---
 
@@ -114,17 +114,18 @@ chat_transcript.zip
 
 Include setup instructions and commands to reproduce `output.csv` and the evaluator results in your solution README. Explain how your agent uses comparisons, how your evaluator reviews decisions, and any nondeterminism that affects reproducibility.
 
+From the repository root, archive the contents of `code/` so the reports land at `evaluation/evaluation.md` and `evaluation/usage_report.md` inside the ZIP. Follow the [Code ZIP instructions](SUBMISSION.md#code-zip) to exclude local files, and move any earlier `code.zip` aside before packaging.
 
 **macOS and Linux**
 
 ```bash
-zip -r code.zip code -x '*/__pycache__/*' '*/.venv/*' '*/node_modules/*'
+(cd code && zip -r ../code.zip . -x '__pycache__/*' '*/__pycache__/*' '.venv/*' '*/.venv/*' 'node_modules/*' '*/node_modules/*')
 ```
 
 **Windows PowerShell**
 
 ```powershell
-Compress-Archive -Path code -DestinationPath code.zip -Force
+Compress-Archive -Path .\code\* -DestinationPath .\code.zip
 ```
 
 ### Submit with Orchestrate MCP
