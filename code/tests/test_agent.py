@@ -21,7 +21,6 @@ from agent import (  # noqa: E402
     CampaignAgent,
     ComparisonEntry,
     EvidenceRef,
-    GeminiClient,
     LLMClientError,
     LLMConfig,
     LLMReasoningOutput,
@@ -82,36 +81,14 @@ def test_mocked_openai_retries_and_invalid_json(monkeypatch: pytest.MonkeyPatch)
     assert usage.total_tokens == 45
 
 
-def test_mocked_gemini_and_api_failure(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("TEST_GEMINI_KEY", "gem-test")
-    valid_json = json.dumps(
-        {
-            "creative_recommendations": [],
-            "comparisons": [],
-            "evidence_refs": [],
-            "rationale": "Gemini rationale.",
-        }
-    )
-
-    def ok_handler(request: httpx.Request) -> httpx.Response:
-        return httpx.Response(
-            200,
-            json={
-                "candidates": [{"content": {"parts": [{"text": valid_json}]}}],
-                "usageMetadata": {"promptTokenCount": 12, "candidatesTokenCount": 8, "totalTokenCount": 20},
-            },
-        )
-
-    cfg = LLMConfig(provider="gemini", model="gemini-2.5-flash", api_key_env="TEST_GEMINI_KEY", max_retries=1)
-    client = GeminiClient(cfg, transport=httpx.MockTransport(ok_handler), backoff_sec=0.0)
-    parsed, usage = client.generate_structured("sys", "usr", LLMReasoningOutput)
-    assert parsed.rationale == "Gemini rationale."
-    assert usage.total_tokens == 20
+def test_groq_api_failure_raises(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("GROQ_API_KEY", "gsk-test")
 
     def fail_handler(request: httpx.Request) -> httpx.Response:
         return httpx.Response(500, text="Internal Error")
 
-    fail_client = GeminiClient(cfg, transport=httpx.MockTransport(fail_handler), backoff_sec=0.0)
+    cfg = LLMConfig(provider="groq", model="qwen/qwen3.8-27b", api_key_env="GROQ_API_KEY", max_retries=1)
+    fail_client = OpenAICompatibleClient(cfg, transport=httpx.MockTransport(fail_handler), backoff_sec=0.0)
     with pytest.raises(LLMClientError):
         fail_client.generate_structured("sys", "usr", LLMReasoningOutput)
 

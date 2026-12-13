@@ -11,12 +11,12 @@ from stats_engine.models import CaseStatisticalReport
 
 
 class LLMConfig(BaseModel):
-    """Configuration for the API-based LLM client."""
+    """Configuration for the API-based LLM/VLM client."""
 
-    provider: str = "openai"  # "openai" or "gemini"
-    model: str = "gpt-4o-mini"
-    api_key_env: str = "OPENAI_API_KEY"
-    base_url: Optional[str] = None
+    provider: str = "groq"  # "groq" for text, "gemini" for VLM
+    model: str = "qwen/qwen3.8-27b"
+    api_key_env: str = "GROQ_API_KEY"
+    base_url: Optional[str] = "https://api.groq.com/openai/v1"
     timeout_sec: float = 30.0
     max_retries: int = 2
     temperature: float = 0.0

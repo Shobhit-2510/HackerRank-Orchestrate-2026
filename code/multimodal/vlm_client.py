@@ -26,6 +26,9 @@ STRICT RULES:
    element, proposed_change, reference."""
 
 
+GEMINI_OPENAI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
+
+
 class BaseVLMClient(ABC):
     """Abstract base class for VLM creative inspection."""
 
@@ -66,7 +69,7 @@ class OpenAIVLMClient(BaseVLMClient):
                 f"Missing API key in environment variable '{self.config.api_key_env}'."
             )
 
-        base_url = (self.config.base_url or "https://api.openai.com/v1").rstrip("/")
+        base_url = (self.config.base_url or GEMINI_OPENAI_BASE_URL).rstrip("/")
         url = f"{base_url}/chat/completions"
         headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
 
